@@ -1,0 +1,12 @@
+port,state,service_name,service_source,service_confidence,banner,reason,elapsed_ms
+7995,closed,,unknown,unknown,,connection refused (peer sent RST),0.5
+7996,closed,,unknown,unknown,,connection refused (peer sent RST),0.0
+7997,closed,,unknown,unknown,,connection refused (peer sent RST),0.2
+7998,closed,,unknown,unknown,,connection refused (peer sent RST),0.0
+7999,closed,,unknown,unknown,,connection refused (peer sent RST),0.0
+8000,open,http,banner,confirmed_by_banner,HTTP/1.0 200 OK,TCP handshake completed,3.9
+8001,closed,,unknown,unknown,,connection refused (peer sent RST),0.0
+8002,closed,,unknown,unknown,,connection refused (peer sent RST),0.0
+8003,closed,,unknown,unknown,,connection refused (peer sent RST),0.0
+8004,closed,,unknown,unknown,,connection refused (peer sent RST),0.0
+8005,closed,,unknown,unknown,,connection refused (peer sent RST),0.0

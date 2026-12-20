@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Settings{% endblock %}
+{% block heading %}Settings{% endblock %}
+{% block subtitle %}Adjust scan defaults and history. The server enforces hard limits whatever the browser sends.{% endblock %}
+{% block content %}
+<section class="panel">
+  <form id="settings-form" class="form" novalidate>
+    <div class="field-row">
+      <div class="field"><label for="s-timeout">Default scan timeout (seconds)</label>
+        <input id="s-timeout" type="number" step="0.1" min="0.1" max="5"><small class="help" id="h-timeout"></small></div>
+      <div class="field"><label for="s-ports">Maximum ports per scan</label>
+        <input id="s-ports" type="number" step="1" min="1" max="1024"><small class="help" id="h-ports"></small></div>
+    </div>
+    <div class="field-row">
+      <div class="field"><label for="s-workers">Concurrent workers</label>
+        <input id="s-workers" type="number" step="1" min="1" max="100"><small class="help" id="h-workers"></small></div>
+      <div class="field"><label for="s-history">Scans kept in history</label>
+        <input id="s-history" type="number" step="1" min="10" max="1000"><small class="help">Oldest completed scans are removed beyond this count.</small></div>
+    </div>
+    <div class="field"><label class="check"><input id="s-banners" type="checkbox"> Capture service banners for open ports</label>
+      <small class="help">Banner reading sends nothing except a minimal HTTP HEAD request to known plain-HTTP ports.</small></div>
+    <div class="field"><label for="s-title">Report title</label>
+      <input id="s-title" type="text" maxlength="80"></div>
+    <div class="actions"><button id="settings-save" class="btn btn-primary" type="submit">Save settings</button></div>
+    <p id="settings-status" class="status" role="status"></p>
+  </form>
+</section>
+
+<section class="panel">
+  <div class="panel-head"><div><h2>Audit log</h2><p class="muted">Scan starts, completions, exports, settings changes and rejected requests.</p></div>
+    <button id="audit-refresh" class="btn btn-ghost" type="button">Refresh</button></div>
+  <div class="table-wrap"><table class="data-table">
+    <thead><tr><th>Time (UTC)</th><th>Event</th><th>Client</th><th>Details</th></tr></thead>
+    <tbody id="audit-body"></tbody></table></div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/settings.js') }}"></script>{% endblock %}

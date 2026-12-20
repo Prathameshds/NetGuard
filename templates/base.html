@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <title>{% block title %}{% endblock %} | {{ app_name }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" aria-label="Main navigation">
+    <a class="brand" href="{{ url_for('pages.dashboard') }}">
+      <span class="brand-mark" aria-hidden="true">NG</span>
+      <span class="brand-text">NetGuard</span>
+    </a>
+    <nav class="nav">
+      <a href="{{ url_for('pages.dashboard') }}" class="{{ 'active' if active == 'dashboard' }}">Dashboard</a>
+      <a href="{{ url_for('pages.discovery') }}" class="{{ 'active' if active == 'discovery' }}">Network Discovery</a>
+      <a href="{{ url_for('pages.scanner') }}" class="{{ 'active' if active == 'scanner' }}">Port Scanner</a>
+      <a href="{{ url_for('pages.assessment') }}" class="{{ 'active' if active == 'assessment' }}">Security Assessment</a>
+      <a href="{{ url_for('pages.history') }}" class="{{ 'active' if active == 'history' }}">Scan History</a>
+      <a href="{{ url_for('pages.reports') }}" class="{{ 'active' if active == 'reports' }}">Reports</a>
+      <a href="{{ url_for('pages.settings') }}" class="{{ 'active' if active == 'settings' }}">Settings</a>
+      <a href="{{ url_for('pages.about') }}" class="{{ 'active' if active == 'about' }}">About</a>
+    </nav>
+    <div class="sidebar-foot">
+      <span class="scope-pill">Private &amp; loopback only</span>
+      <span class="muted small">v{{ app_version }}</span>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div>
+        <h1 class="page-title">{% block heading %}{% endblock %}</h1>
+        <p class="page-subtitle">{% block subtitle %}{% endblock %}</p>
+      </div>
+      <span class="badge badge-info" id="api-health" title="Application status">Checking…</span>
+    </header>
+
+    <main class="content" id="main-content">
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+      NetGuard is an educational tool. Scan only systems you own or are explicitly authorized to assess.
+    </footer>
+  </div>
+</div>
+
+<div id="toast-root" class="toast-root" role="status" aria-live="polite"></div>
+
+<dialog id="confirm-dialog" class="dialog" aria-labelledby="confirm-title">
+  <form method="dialog" class="dialog-body">
+    <h2 id="confirm-title">Confirm</h2>
+    <p id="confirm-message"></p>
+    <div class="dialog-actions">
+      <button value="cancel" class="btn btn-ghost" id="confirm-cancel">Cancel</button>
+      <button value="ok" class="btn btn-danger" id="confirm-ok">Confirm</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="{{ url_for('static', filename='js/common.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

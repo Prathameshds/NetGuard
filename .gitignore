@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# NetGuard runtime data: scan databases must never be committed
+instance/*
+!instance/.gitkeep
+*.db
+*.db-wal
+*.db-shm
+*.log
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Generated outputs
+reports_out/
+*.pdf.tmp

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Security Assessment{% endblock %}
+{% block heading %}Security Assessment{% endblock %}
+{% block subtitle %}Rule-based exposure findings. Each finding lists its evidence, its limits, and remediation.{% endblock %}
+{% block content %}
+<section class="panel">
+  <div class="panel-head"><div><h2>Findings</h2><p class="muted">Findings describe exposure that needs review. An open port alone is never reported as a confirmed vulnerability.</p></div></div>
+  <div class="toolbar">
+    <div class="field grow"><label for="scan-select">Scan</label>
+      <select id="scan-select"><option value="">All completed port scans</option></select></div>
+    <div class="field grow"><label for="finding-search">Search</label>
+      <input id="finding-search" type="search" placeholder="Filter by title or port" autocomplete="off"></div>
+  </div>
+  <div class="chip-row" role="group" aria-label="Filter by severity">
+    <button class="chip is-active" data-severity="">All</button>
+    <button class="chip" data-severity="critical">Critical</button>
+    <button class="chip" data-severity="high">High</button>
+    <button class="chip" data-severity="medium">Medium</button>
+    <button class="chip" data-severity="low">Low</button>
+    <button class="chip" data-severity="info">Info</button>
+  </div>
+  <p id="assess-status" class="status" role="status">Loading findings…</p>
+  <div id="findings-list" class="findings"></div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/assessment.js') }}"></script>{% endblock %}

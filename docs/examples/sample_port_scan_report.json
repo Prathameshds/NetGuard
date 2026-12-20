@@ -1,0 +1,176 @@
+{
+  "report_title": "NetGuard Security Assessment",
+  "application": "NetGuard",
+  "application_version": "2.0.0",
+  "generated_at": "2026-12-20T11:02:49+00:00",
+  "scan_id": "dc2cf937d94847b491a73e77dcd7b488",
+  "scan_type": "port",
+  "target": "127.0.0.1",
+  "status": "completed",
+  "created_at": "2026-12-20T11:02:14+00:00",
+  "finished_at": "2026-12-20T11:02:14+00:00",
+  "duration_ms": 26,
+  "configuration": {
+    "profile": "range",
+    "port_spec": "7995-8005",
+    "port_count": 11,
+    "timeout_seconds": 0.5,
+    "workers": 50,
+    "banner_grabbing": true
+  },
+  "port_results": [
+    {
+      "port": 7995,
+      "state": "closed",
+      "reason": "connection refused (peer sent RST)",
+      "service_name": null,
+      "service_source": "unknown",
+      "service_confidence": "unknown",
+      "banner": null,
+      "elapsed_ms": 0.5
+    },
+    {
+      "port": 7996,
+      "state": "closed",
+      "reason": "connection refused (peer sent RST)",
+      "service_name": null,
+      "service_source": "unknown",
+      "service_confidence": "unknown",
+      "banner": null,
+      "elapsed_ms": 0.0
+    },
+    {
+      "port": 7997,
+      "state": "closed",
+      "reason": "connection refused (peer sent RST)",
+      "service_name": null,
+      "service_source": "unknown",
+      "service_confidence": "unknown",
+      "banner": null,
+      "elapsed_ms": 0.2
+    },
+    {
+      "port": 7998,
+      "state": "closed",
+      "reason": "connection refused (peer sent RST)",
+      "service_name": null,
+      "service_source": "unknown",
+      "service_confidence": "unknown",
+      "banner": null,
+      "elapsed_ms": 0.0
+    },
+    {
+      "port": 7999,
+      "state": "closed",
+      "reason": "connection refused (peer sent RST)",
+      "service_name": null,
+      "service_source": "unknown",
+      "service_confidence": "unknown",
+      "banner": null,
+      "elapsed_ms": 0.0
+    },
+    {
+      "port": 8000,
+      "state": "open",
+      "reason": "TCP handshake completed",
+      "service_name": "http",
+      "service_source": "banner",
+      "service_confidence": "confirmed_by_banner",
+      "banner": "HTTP/1.0 200 OK",
+      "elapsed_ms": 3.9
+    },
+    {
+      "port": 8001,
+      "state": "closed",
+      "reason": "connection refused (peer sent RST)",
+      "service_name": null,
+      "service_source": "unknown",
+      "service_confidence": "unknown",
+      "banner": null,
+      "elapsed_ms": 0.0
+    },
+    {
+      "port": 8002,
+      "state": "closed",
+      "reason": "connection refused (peer sent RST)",
+      "service_name": null,
+      "service_source": "unknown",
+      "service_confidence": "unknown",
+      "banner": null,
+      "elapsed_ms": 0.0
+    },
+    {
+      "port": 8003,
+      "state": "closed",
+      "reason": "connection refused (peer sent RST)",
+      "service_name": null,
+      "service_source": "unknown",
+      "service_confidence": "unknown",
+      "banner": null,
+      "elapsed_ms": 0.0
+    },
+    {
+      "port": 8004,
+      "state": "closed",
+      "reason": "connection refused (peer sent RST)",
+      "service_name": null,
+      "service_source": "unknown",
+      "service_confidence": "unknown",
+      "banner": null,
+      "elapsed_ms": 0.0
+    },
+    {
+      "port": 8005,
+      "state": "closed",
+      "reason": "connection refused (peer sent RST)",
+      "service_name": null,
+      "service_source": "unknown",
+      "service_confidence": "unknown",
+      "banner": null,
+      "elapsed_ms": 0.0
+    }
+  ],
+  "port_summary": {
+    "open": 1,
+    "closed": 10,
+    "filtered_or_timeout": 0,
+    "error": 0,
+    "total": 11
+  },
+  "host_results": [],
+  "findings": [
+    {
+      "id": 1,
+      "scan_id": "dc2cf937d94847b491a73e77dcd7b488",
+      "rule_id": "NG-011",
+      "title": "Web administration or development port reachable",
+      "severity": "medium",
+      "confidence": "banner_confirmed",
+      "port": 8000,
+      "description": "An HTTP service listens on a common alternate or administrative port.",
+      "impact": "Administrative consoles and development servers are sometimes left running and reachable.",
+      "remediation": "Confirm the service is intended. Restrict access to trusted hosts and disable unused consoles.",
+      "limitations": "The scan only checks whether the port responds to a minimal HTTP request. It does not inspect the application.",
+      "evidence": [
+        {
+          "port": 8000,
+          "state": "open",
+          "observed": "TCP handshake completed",
+          "banner": "HTTP/1.0 200 OK",
+          "service_name": "http",
+          "service_confidence": "confirmed_by_banner",
+          "banner_confirms_rule": true
+        }
+      ]
+    }
+  ],
+  "severity_counts": {
+    "critical": 0,
+    "high": 0,
+    "medium": 1,
+    "low": 0,
+    "info": 0
+  },
+  "limitations": "TCP connect checks only. A closed result means the peer refused the connection; a filtered_or_timeout result means no reply arrived in time and cannot be distinguished from a firewall or a slow host. Service names are hints unless a banner confirms them. Findings describe exposure that needs review and are not confirmed vulnerabilities. Results reflect the moment of the scan.",
+  "disclaimer": "This report was produced by NetGuard, an educational tool. It is based on TCP connection checks and rule-based exposure indicators made at the time of the scan. It is not a penetration test and does not confirm that any vulnerability exists. Only assess systems you own or are explicitly authorized to test."
+}

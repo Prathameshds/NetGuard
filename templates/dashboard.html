@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block heading %}Dashboard{% endblock %}
+{% block subtitle %}Summary of stored scans and findings. Every value is read from the local database.{% endblock %}
+{% block content %}
+<p id="dash-status" class="status" role="status" hidden></p>
+
+<section class="card-grid" aria-label="Key figures">
+  <article class="stat-card"><span class="stat-label">Total scans</span><strong id="stat-scans">–</strong></article>
+  <article class="stat-card"><span class="stat-label">Hosts discovered</span><strong id="stat-hosts">–</strong></article>
+  <article class="stat-card"><span class="stat-label">Open ports recorded</span><strong id="stat-open">–</strong></article>
+  <article class="stat-card"><span class="stat-label">Findings</span><strong id="stat-findings">–</strong></article>
+</section>
+
+<section class="two-col">
+  <div class="panel">
+    <div class="panel-head"><h2>Findings by severity</h2></div>
+    <div id="severity-bars" class="bars"></div>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><h2>Latest port assessment</h2></div>
+    <div id="latest-assessment"></div>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panel-head">
+    <h2>Recent scans</h2>
+    <div class="actions"><a class="btn btn-secondary" href="{{ url_for('pages.scanner') }}">New port scan</a>
+    <a class="btn btn-secondary" href="{{ url_for('pages.discovery') }}">New discovery</a></div>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Type</th><th>Target</th><th>Status</th><th>Ports / range</th><th>Started</th><th>Duration</th></tr></thead>
+      <tbody id="recent-body"><tr><td colspan="6" class="muted">Loading…</td></tr></tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}
+{% block heading %}Reports{% endblock %}
+{% block subtitle %}Export a completed scan as PDF, JSON or CSV. Reports include scope, results, findings, limitations and the disclaimer.{% endblock %}
+{% block content %}
+<section class="panel">
+  <div class="panel-head"><div><h2>Export a scan</h2><p class="muted">Completed scans can be exported. Failed scans have no complete report.</p></div></div>
+  <div class="form">
+    <div class="field">
+      <label for="report-scan">Completed scan</label>
+      <select id="report-scan"><option value="">Loading scans…</option></select>
+    </div>
+    <div id="report-summary" class="kv" hidden></div>
+    <div class="report-actions">
+      <a class="btn btn-primary" id="dl-pdf" href="#" aria-disabled="true">Download PDF report</a>
+      <a class="btn btn-secondary" id="dl-json" href="#" aria-disabled="true">Download JSON</a>
+      <a class="btn btn-secondary" id="dl-csv-ports" href="#" aria-disabled="true">CSV: ports</a>
+      <a class="btn btn-secondary" id="dl-csv-findings" href="#" aria-disabled="true">CSV: findings</a>
+      <a class="btn btn-secondary" id="dl-csv-hosts" href="#" aria-disabled="true">CSV: hosts</a>
+    </div>
+    <p id="report-status" class="status" role="status"></p>
+  </div>
+</section>
+<section class="panel">
+  <h2>Report contents</h2>
+  <ul class="plain-list">
+    <li>Application name, generation date and scan identifier</li>
+    <li>Target, scan type and full scan configuration</li>
+    <li>Port results with states, service hints and banners where captured</li>
+    <li>Findings with severity, confidence, evidence, impact, remediation and limitations</li>
+    <li>Limitations and disclaimer</li>
+  </ul>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/reports.js') }}" data-preselect="{{ preselect }}"></script>{% endblock %}

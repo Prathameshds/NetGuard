@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+{% block heading %}About NetGuard{% endblock %}
+{% block subtitle %}Educational network security assessment platform{% endblock %}
+{% block content %}
+<section class="panel prose">
+  <h2>Purpose</h2>
+  <p>NetGuard helps a user understand which TCP services accept connections on their own devices and on private networks they are authorized to assess. It turns raw connection results into labelled states, service hints and explained exposure findings for review.</p>
+  <h2>What it does</h2>
+  <ul>
+    <li>Discovers responding hosts in a private IPv4 or IPv6 range (up to 256 addresses).</li>
+    <li>Checks TCP ports on one private or loopback address with configurable timeouts and bounded concurrency.</li>
+    <li>Reports open, closed (refused), filtered_or_timeout and error states, each with its reason.</li>
+    <li>Identifies services from banners where possible and labels uncertain identifications as such.</li>
+    <li>Produces rule-based exposure findings with evidence, limitations and remediation.</li>
+    <li>Stores scans in a local SQLite database and exports PDF, JSON and CSV reports.</li>
+  </ul>
+  <h2>What it does not do</h2>
+  <ul>
+    <li>It does not exploit services, guess passwords, test credentials, or evade detection.</li>
+    <li>It does not scan public addresses, hostnames, or ranges outside the private space.</li>
+    <li>It does not confirm vulnerabilities. Findings describe exposure that needs review.</li>
+    <li>It does not provide user accounts or login. It is intended for single-user local use.</li>
+  </ul>
+  <h2>Authorized use</h2>
+  <p>Only scan systems you own or have explicit written permission to assess. Unauthorized scanning may be illegal in your jurisdiction.</p>
+  <h2>Future scope</h2>
+  <p>Authentication and role-based access for multi-user deployments, UDP and IPv6 discovery refinements, richer service fingerprinting, and scan scheduling.</p>
+</section>
+{% endblock %}

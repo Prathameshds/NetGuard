@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Scan record{% endblock %}
+{% block heading %}Scan record{% endblock %}
+{% block subtitle %}<span class="mono" id="scan-id">{{ scan_id }}</span>{% endblock %}
+{% block content %}
+<p id="detail-status" class="status" role="status">Loading scan…</p>
+
+<div id="detail" hidden>
+  <section class="panel">
+    <div class="panel-head">
+      <div><h2 id="d-title">Scan</h2><p class="muted" id="d-meta"></p></div>
+      <div class="actions">
+        <span id="d-status" class="badge badge-info">—</span>
+        <a class="btn btn-secondary" id="d-report-pdf" href="#">PDF</a>
+        <a class="btn btn-secondary" id="d-report-json" href="#">JSON</a>
+        <button class="btn btn-danger" id="d-delete" type="button">Delete scan</button>
+      </div>
+    </div>
+    <div id="d-progress" class="progress" hidden role="progressbar" aria-label="Scan progress"><div id="d-progress-bar" class="progress-fill"></div></div>
+    <dl class="kv" id="d-config"></dl>
+    <p class="help" id="d-error" hidden></p>
+  </section>
+
+  <section class="panel" id="d-port-panel" hidden>
+    <div class="panel-head"><h2>Port results</h2><span class="muted" id="d-port-summary"></span></div>
+    <div class="table-wrap"><table class="data-table">
+      <thead><tr><th>Port</th><th>State</th><th>Service</th><th>Confidence</th><th>Banner</th><th>Observation</th></tr></thead>
+      <tbody id="d-port-body"></tbody></table></div>
+  </section>
+
+  <section class="panel" id="d-host-panel" hidden>
+    <div class="panel-head"><h2>Host results</h2><span class="muted" id="d-host-summary"></span></div>
+    <div class="table-wrap"><table class="data-table">
+      <thead><tr><th>IP address</th><th>Status</th><th>Hostname</th><th>MAC address</th><th>Detail</th></tr></thead>
+      <tbody id="d-host-body"></tbody></table></div>
+  </section>
+
+  <section class="panel" id="d-findings-panel" hidden>
+    <div class="panel-head"><h2>Security findings</h2><a class="btn btn-secondary" href="{{ url_for('pages.assessment') }}?scan={{ scan_id }}">Open in assessment</a></div>
+    <div id="d-findings" class="findings"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Limitations</h2>
+    <p class="help" id="d-limitations"></p>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/scan_detail.js') }}" data-scan-id="{{ scan_id }}"></script>{% endblock %}
